@@ -1,53 +1,65 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-export default function Header({ title }) {
-  const [isLight, setIsLight] = useState(() => {
-    return localStorage.getItem("theme") === "light";
-  });
+export default function Header() {
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    if (isLight) {
-      document.documentElement.classList.add("light-mode");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.documentElement.classList.remove("light-mode");
-      localStorage.setItem("theme", "dark");
+    const stored = localStorage.getItem("theme");
+    if (stored === "dark") {
+      setIsDark(true);
+      document.documentElement.classList.add("dark-mode");
     }
-  }, [isLight]);
+  }, []);
+
+  const toggleTheme = () => {
+    if (isDark) {
+      document.documentElement.classList.remove("dark-mode");
+      localStorage.setItem("theme", "light");
+      setIsDark(false);
+    } else {
+      document.documentElement.classList.add("dark-mode");
+      localStorage.setItem("theme", "dark");
+      setIsDark(true);
+    }
+  };
 
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <div className="header-left">
-          <Link id="logo" to="/" className="header-logo">
-            Pet Track
-          </Link>
-        </div>
+        <Link to="/" className="header-logo">
+          Pet Track
+        </Link>
 
-        <nav className="nav-pill">
+        <nav>
           <ul className="nav-list">
             <li>
-              <Link to="/">Home</Link>
+              <Link to="/">Overview</Link>
             </li>
             <li>
-              <Link to="/idea">Project Idea</Link>
-            </li>
-            <li>
-              <Link to="/team">Team</Link>
+              <Link to="/idea">Concept</Link>
             </li>
             <li>
               <Link to="/projects">Projects</Link>
             </li>
+            <li>
+              <Link to="/team">Team</Link>
+            </li>
           </ul>
         </nav>
 
-        <a href="#features" className="cta-btn">
-          Get Started
-        </a>
-
-        {/* Requirement satisfied, but hidden to avoid breaking UI */}
-        <span style={{ display: "none" }}>{title}</span>
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <button onClick={toggleTheme} className="theme-btn">
+            {isDark ? "Light" : "Dark"}
+          </button>
+          <a
+            href="#features"
+            className="btn-primary"
+            style={{ padding: "0.4rem 1rem", fontSize: "0.85rem" }}
+          >
+            Start
+          </a>
+        </div>
       </div>
     </header>
   );

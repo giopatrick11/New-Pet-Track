@@ -1,49 +1,120 @@
 import { useState } from "react";
 
 export default function Idea() {
-  const problem = `Many pet owners lose track of their pets’ critical health data such as vaccination dates, medical treatments, and vet appointments. This leads to missed schedules, incomplete records, and difficulty sharing information with veterinarians.`;
-
-  const solution = `Pet Track will be a lightweight web app that allows users to create pet profiles, log medical records, and set reminders for medications and vet visits.`;
-
+  const problem = `Pet owners often lose track of critical health data like vaccination dates and treatments due to scattered paper records.`;
+  const solution = `Pet Track is a unified web app for creating pet profiles, logging medical records, and automating health reminders.`;
   const [showSolution, setShowSolution] = useState(false);
 
   return (
-    <main>
-      <section className="idea-section">
-        <div className="idea-container">
-          <h1>💡 Project Idea: Pet Track</h1>
+    <main className="section-pad">
+      <div className="container">
+        <div className="glass-panel">
+          <span
+            style={{
+              color: "var(--accent)",
+              fontWeight: 600,
+              textTransform: "uppercase",
+              fontSize: "0.8rem",
+            }}
+          >
+            Project Idea
+          </span>
+          <h1 style={{ fontSize: "2.5rem" }}>Pet Track</h1>
 
-          <p className="intro">{showSolution ? solution : problem}</p>
+          <div style={{ margin: "2rem 0", minHeight: "80px" }}>
+            <p style={{ fontSize: "1.2rem", color: "var(--text-secondary)" }}>
+              {showSolution ? solution : problem}
+            </p>
+          </div>
 
           <button
-            className="btn"
-            onClick={() => setShowSolution((prev) => !prev)}
+            className="btn-secondary"
+            onClick={() => setShowSolution(!showSolution)}
+            style={{ paddingLeft: 0 }}
           >
-            {showSolution ? "Show Problem ❓" : "Show Solution 💡"}
+            {showSolution ? "View Problem Statement" : "View Solution"}
           </button>
 
-          <hr />
+          <hr
+            style={{
+              border: 0,
+              borderTop: "1px solid var(--border-glass)",
+              margin: "3rem 0",
+            }}
+          />
 
-          <h2>🛠️ Scope & Technology</h2>
-          <ul>
-            <li>
-              <strong>Front-end:</strong> HTML, CSS, JavaScript
-            </li>
-            <li>
-              <strong>Back-end:</strong> REST API
-            </li>
-            <li>
-              <strong>Database:</strong> MySQL or Firebase
-            </li>
-          </ul>
-
-          <h2>📈 Expected Outcome</h2>
-          <p>
-            The final version will offer an intuitive dashboard interface for
-            managing multiple pets.
-          </p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "4rem",
+            }}
+          >
+            <div>
+              <h3>Technology Stack</h3>
+              <ul
+                style={{
+                  listStyle: "none",
+                  padding: 0,
+                  color: "var(--text-secondary)",
+                }}
+              >
+                <li
+                  style={{
+                    padding: "0.5rem 0",
+                    borderBottom: "1px solid var(--border-glass)",
+                  }}
+                >
+                  <strong style={{ color: "var(--text-primary)" }}>
+                    Front-end:
+                  </strong>{" "}
+                  React.js
+                </li>
+                <li
+                  style={{
+                    padding: "0.5rem 0",
+                    borderBottom: "1px solid var(--border-glass)",
+                  }}
+                >
+                  <strong style={{ color: "var(--text-primary)" }}>
+                    Styling:
+                  </strong>{" "}
+                  CSS Glassmorphism
+                </li>
+                <li
+                  style={{
+                    padding: "0.5rem 0",
+                    borderBottom: "1px solid var(--border-glass)",
+                  }}
+                >
+                  <strong style={{ color: "var(--text-primary)" }}>
+                    Back-end:
+                  </strong>{" "}
+                  REST API
+                </li>
+                <li
+                  style={{
+                    padding: "0.5rem 0",
+                    borderBottom: "1px solid var(--border-glass)",
+                  }}
+                >
+                  <strong style={{ color: "var(--text-primary)" }}>
+                    Database:
+                  </strong>{" "}
+                  MySQL
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Expected Outcome</h3>
+              <p style={{ color: "var(--text-secondary)" }}>
+                A highly responsive, accessible dashboard that simplifies the
+                cognitive load of pet care management for modern owners.
+              </p>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
